@@ -19,17 +19,12 @@ const ICONOS_PASES_INVALIDOS := "res://assets/documentacion/bajitos/iconosInvali
 var clickeado = false
 var posicionOriginal: Vector2;
 var is_active_expand:bool = false;
+var diferencia_relativa: Vector2 = Vector2.ZERO; 
 
 func _process(_delta: float) -> void:
 	if clickeado:
-		var target_pos = get_global_mouse_position()
-		var screen_size = get_viewport_rect().size
-		var half_size = Vector2(208.0,223.0);
-		var min_pos = half_size
-		var max_pos = screen_size - half_size
-		global_position = target_pos.clamp(min_pos, max_pos)
-		position = get_global_mouse_position();
-	
+		global_position = get_global_mouse_position() + diferencia_relativa  #Seteo correctamente la nueva posicion
+		
 func setup(d: DocData) -> void:
 	campo_nombre.text = d.nombre
 	campo_clase.text = d.clase
@@ -55,11 +50,6 @@ func setup(d: DocData) -> void:
 		else:
 			simbolos[i].visible = false
 
-func _on_area_2d_input_event(_viewport: Node, _event: InputEvent, _shape_idx: int) -> void:
-	if Input.is_action_pressed("left_click"):
-		clickeado = true;
-	if Input.is_action_just_released("left_click"):
-		clickeado = false
 
 func _on_expandir_doc_pressed() -> void:
 	if not is_active_expand:
@@ -80,3 +70,13 @@ func obtener_icono_random(ruta: String) -> Texture2D:
 	
 	var archivo_random: String = pngs.get(randi_range(0, pngs.size()-1))
 	return load(ruta + archivo_random) as Texture2D
+
+func _on_area_2d_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+	if event is InputEventMouseButton:
+		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+			clickeado = true
+			diferencia_relativa = global_position - get_global_mouse_position()
+			# Evita superposicion al arrastrar y se resuelve el bug de que sigue al mouse
+			get_viewport().set_input_as_handled()
+		elif event.button_index == MOUSE_BUTTON_LEFT and not event.pressed:
+			clickeado = false
