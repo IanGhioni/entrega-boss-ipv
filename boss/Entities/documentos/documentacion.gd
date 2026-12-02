@@ -23,7 +23,12 @@ var diferencia_relativa: Vector2 = Vector2.ZERO;
 
 func _process(_delta: float) -> void:
 	if clickeado:
-		global_position = get_global_mouse_position() + diferencia_relativa  #Seteo correctamente la nueva posicion
+		#En el siguiente frame, si sucede que el mouse sigue activo sin ser apretado fisicamente,
+		# chau bug
+		if not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT): 
+			clickeado = false
+			return
+		global_position = get_global_mouse_position() + diferencia_relativa
 		
 func setup(d: DocData) -> void:
 	campo_nombre.text = d.nombre
@@ -74,9 +79,15 @@ func obtener_icono_random(ruta: String) -> Texture2D:
 func _on_area_2d_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+			diferencia_relativa = global_position - get_global_mouse_position() 
 			clickeado = true
-			diferencia_relativa = global_position - get_global_mouse_position()
-			# Evita superposicion al arrastrar y se resuelve el bug de que sigue al mouse
-			get_viewport().set_input_as_handled()
-		elif event.button_index == MOUSE_BUTTON_LEFT and not event.pressed:
+
+func _input(event: InputEvent) -> void: #Evita que el mouse quede "pegado" en el doc y lo suelta cuando sale de su area 
+	if event is InputEventMouseButton:
+		if event.button_index == MOUSE_BUTTON_LEFT and not event.pressed:
+			clickeado = false
+
+func _notification(what: int) -> void:  # Si el mouse sale fuera de la ventana, suelta el doc cuando vuelve
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT:
+		if what == NOTIFICATION_WM_MOUSE_EXIT:
 			clickeado = false
