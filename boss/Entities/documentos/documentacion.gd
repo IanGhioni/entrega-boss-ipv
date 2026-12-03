@@ -19,17 +19,17 @@ const ICONOS_PASES_INVALIDOS := "res://assets/documentacion/bajitos/iconosInvali
 var clickeado = false
 var posicionOriginal: Vector2;
 var is_active_expand:bool = false;
+var diferencia_relativa: Vector2 = Vector2.ZERO; 
 
 func _process(_delta: float) -> void:
 	if clickeado:
-		var target_pos = get_global_mouse_position()
-		var screen_size = get_viewport_rect().size
-		var half_size = Vector2(208.0,223.0);
-		var min_pos = half_size
-		var max_pos = screen_size - half_size
-		global_position = target_pos.clamp(min_pos, max_pos)
-		position = get_global_mouse_position();
-	
+		#En el siguiente frame, si sucede que el mouse sigue activo sin ser apretado fisicamente,
+		# chau bug
+		if not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT): 
+			clickeado = false
+			return
+		global_position = get_global_mouse_position() + diferencia_relativa
+		
 func setup(d: DocData) -> void:
 	campo_nombre.text = d.nombre
 	campo_clase.text = d.clase
@@ -55,11 +55,6 @@ func setup(d: DocData) -> void:
 		else:
 			simbolos[i].visible = false
 
-func _on_area_2d_input_event(_viewport: Node, _event: InputEvent, _shape_idx: int) -> void:
-	if Input.is_action_pressed("left_click"):
-		clickeado = true;
-	if Input.is_action_just_released("left_click"):
-		clickeado = false
 
 func _on_expandir_doc_pressed() -> void:
 	if not is_active_expand:
@@ -80,3 +75,19 @@ func obtener_icono_random(ruta: String) -> Texture2D:
 	
 	var archivo_random: String = pngs.get(randi_range(0, pngs.size()-1))
 	return load(ruta + archivo_random) as Texture2D
+
+func _on_area_2d_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+	if event is InputEventMouseButton:
+		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+			diferencia_relativa = global_position - get_global_mouse_position() 
+			clickeado = true
+
+func _input(event: InputEvent) -> void: #Evita que el mouse quede "pegado" en el doc y lo suelta cuando sale de su area 
+	if event is InputEventMouseButton:
+		if event.button_index == MOUSE_BUTTON_LEFT and not event.pressed:
+			clickeado = false
+
+func _notification(what: int) -> void:  # Si el mouse sale fuera de la ventana, suelta el doc cuando vuelve
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT:
+		if what == NOTIFICATION_WM_MOUSE_EXIT:
+			clickeado = false
