@@ -5,7 +5,7 @@ var esValido: bool
 var motivosPorMostrar: Array[String]
 var dataNpcActual: DocData
 var nroRespuestaInicial:int;
-
+var nroVerdaderoNegativo:int;
 const RETRATOS_SHEET: Texture2D = preload("res://assets/personajes_imagen.jpeg")
 const COLUMNAS := 8
 const FILAS := 6
@@ -50,9 +50,8 @@ func getSaludoInicial() -> String:
 		"Que onda papa, todo groso? todo piolasa man??",
 		"Buenas tardes caballeros, hermoso dia para una estadia en este hermoso reino..."
 	]
-	var nroDeDialogo = randi() % saludosIniciales.size();
-	self.nroRespuestaInicial = nroDeDialogo;
-	return saludosIniciales[nroDeDialogo];
+	self.nroRespuestaInicial = randi() % saludosIniciales.size();
+	return saludosIniciales[nroRespuestaInicial];
 
 func getRespuestaInicial() -> String:
 	var respuestasIniciales = [
@@ -63,9 +62,12 @@ func getRespuestaInicial() -> String:
 	]
 	return respuestasIniciales[nroRespuestaInicial];
 
-func esRespuestaAmplia() -> bool:
+func esRespuestaAmpliaInicial() -> bool:
 	return nroRespuestaInicial == 2;
 
+func esRespuestaAmpliaVerdaderaNegativa() -> bool:
+	return nroVerdaderoNegativo == 1;
+	
 func getComentarioFinalInicial() -> String:
 	var comentariosFinales = [
 		"Si como no...",
@@ -131,7 +133,8 @@ func _generar_verdadero_negativo(raza: String, clase: String) -> String:
 		"Ya fue, me las tomo. Encima que soy " + raza + " me hacés esta secuencia. Qué ortiva loco.",
         "Uh, me descubriste. Bueno me tomo el palo nomas. Adios."
 	]
-	return respuestas[randi() % respuestas.size()]
+	self.nroVerdaderoNegativo = randi() % respuestas.size();
+	return respuestas[nroVerdaderoNegativo]
 
 func _generar_falso_negativo(raza: String, clase: String) -> String:
 	var respuestas = [
