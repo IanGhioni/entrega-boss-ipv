@@ -4,6 +4,7 @@ var nombreNpcActual: String
 var esValido: bool
 var motivosPorMostrar: Array[String]
 var dataNpcActual: DocData
+var nroRespuestaInicial:int;
 
 const RETRATOS_SHEET: Texture2D = preload("res://assets/personajes_imagen.jpeg")
 const COLUMNAS := 8
@@ -11,12 +12,6 @@ const FILAS := 6
 
 var voz_npc_actual: AudioStream = null
 var retratoNpcActual: int = 0
-
-func retratoAleatorio() -> int:
-	return randi() % (COLUMNAS * FILAS)
-
-func actualizarRetratoNpc(indice: int) -> void:
-	retratoNpcActual = indice
 
 @warning_ignore("integer_division")
 func getRetrato(indice: int) -> AtlasTexture:
@@ -35,24 +30,63 @@ func getRetrato(indice: int) -> AtlasTexture:
 	#atlas.region = Rect2(Vector2(col, fila) * celda, celda)
 	return atlas
 
-func actualizarDataNpcActual(npcData: DocData) -> void:
-	dataNpcActual = npcData
+func retratoAleatorio() -> int:
+	return randi() % (COLUMNAS * FILAS)
 
+#GETTERS Y SETTERS
 func esNpcValido() -> bool:
 	return motivosPorMostrar.is_empty()
-
-func actualizarNombreNpcDialogo(nombreNpc: String) -> void:
-	nombreNpcActual = nombreNpc
-
+	
 func getNombreNpcActual() -> String:
 	return nombreNpcActual
-
-func actualizarMotivos(motivos: Array[String]) -> void:
-	motivosPorMostrar = motivos
-
+	
 func getMotivos() -> Array[String]:
 	return motivosPorMostrar
 
+func getSaludoInicial() -> String:
+	var saludosIniciales = [
+		"Hola buen dia, todo bien?",
+		"Holaaaa, como anda la caballeria Berazachusetts?",
+		"Que onda papa, todo groso? todo piolasa man??",
+		"Buenas tardes caballeros, hermoso dia para una estadia en este hermoso reino..."
+	]
+	var nroDeDialogo = randi() % saludosIniciales.size();
+	self.nroRespuestaInicial = nroDeDialogo;
+	return saludosIniciales[nroDeDialogo];
+
+func getRespuestaInicial() -> String:
+	var respuestasIniciales = [
+		"Hola que tal, Documentacion por favor...",
+		"Señor. Necesito que presente su documentacion...",
+		"...",
+		"Buenas tardes señor, estadia que requiere documentacion... si me permite...",
+	]
+	return respuestasIniciales[nroRespuestaInicial];
+
+func esRespuestaAmplia() -> bool:
+	return nroRespuestaInicial == 2;
+
+func getComentarioFinalInicial() -> String:
+	var comentariosFinales = [
+		"Si como no...",
+		"Por supuesto soldado, vamos con esa",
+		"...",
+		"Como no, aqui tiene toda la documentacion...",
+	]
+	return comentariosFinales[nroRespuestaInicial];
+func actualizarNombreNpcDialogo(nombreNpc: String) -> void:
+	nombreNpcActual = nombreNpc
+	
+func actualizarMotivos(motivos: Array[String]) -> void:
+	motivosPorMostrar = motivos
+	
+func actualizarDataNpcActual(npcData: DocData) -> void:
+	dataNpcActual = npcData
+
+func actualizarRetratoNpc(indice: int) -> void:
+	retratoNpcActual = indice
+
+#Respuestas NPCs validos e invalidos
 func respuestaDeTipo_(decisionTexto: String) -> String:
 	var raza = dataNpcActual.raza
 	var clase = dataNpcActual.clase

@@ -1,7 +1,13 @@
 ~ start
-{{GameManager.getNombreNpcActual()}}: Hola buen dia, soy {{GameManager.getNombreNpcActual()}}.
-Inspector: Hola, que tal? Documentación por favor...
-{{GameManager.getNombreNpcActual()}}: Si, como no...
+{{GameManager.getNombreNpcActual()}}: {{GameManager.getSaludoInicial()}}
+if GameManager.esRespuestaAmplia()
+	Inspector: Caballero, comportese. Que es eso de piolasa? La documentacion querido...
+	{{GameManager.getNombreNpcActual()}}: Bueno loco, no te enojes. Aca esta la doc papi 
+	Inspector: Sisi, dejame ver bien. QUEDATE AHI.
+	=> END
+else 
+	Inspector: {{GameManager.getRespuestaInicial()}}
+{{GameManager.getNombreNpcActual()}}: {{GameManager.getComentarioFinalInicial()}}
 => END
 
 ~ aceptar
