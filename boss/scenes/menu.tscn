@@ -14,6 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://b15ar7nggdfqv" path="res://assets/QR/QR-Manual.png" id="12_6cdou"]
 [ext_resource type="Texture2D" uid="uid://d1iyf0psg8a4h" path="res://assets/Bordes/PNG/Double/Panel/panel-009.png" id="12_i42df"]
 [ext_resource type="FontFile" uid="uid://cflgn7k6r72r" path="res://assets/fonts/Fabled-Font-All/Fabled_Font_Alt_Glyphs.ttf" id="13_6cdou"]
+[ext_resource type="PackedScene" uid="uid://ci2js7kvfq2jp" path="res://scenes/LevelOptions.tscn" id="15_7jp70"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8oucw"]
 
@@ -233,6 +234,9 @@ text = "Escanea el QR para ver el manual"
 label_settings = SubResource("LabelSettings_toa2b")
 horizontal_alignment = 2
 vertical_alignment = 1
+
+[node name="LevelOptions" parent="." unique_id=1277329786 instance=ExtResource("15_7jp70")]
+layout_mode = 1
 
 [connection signal="mouse_entered" from="PanelContainer/ContainerButtons/Play" to="." method="_on_mouse_entered"]
 [connection signal="pressed" from="PanelContainer/ContainerButtons/Play" to="." method="_on_play_pressed"]

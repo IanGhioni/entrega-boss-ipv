@@ -95,7 +95,8 @@ static func _doc_valido() -> DocData:
 	var d := DocData.new()
 	d.tipo = "comun"
 	d.nombre = NOMBRES.pick_random()
-	d.raza = RAZAS.pick_random()
+	#d.raza = RAZAS.pick_random()
+	d.raza = GameManager.razas_nivel.pick_random()
 	d.clase = _clases_permitidas(d.raza).pick_random()
 	d.sello = SELLOS_POR_RAZA[d.raza].pick_random()
 

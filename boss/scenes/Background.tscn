@@ -2022,6 +2022,7 @@ scale = Vector2(0.91840315, 1.0252976)
 texture = ExtResource("14_oifh0")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=234224414]
+visible = false
 position = Vector2(192.33334, 118.33331)
 scale = Vector2(2.690102, 2.850102)
 sprite_frames = SubResource("SpriteFrames_idfvx")

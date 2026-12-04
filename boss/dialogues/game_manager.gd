@@ -1,5 +1,11 @@
 extends Node
 
+var cantidad_inmigrantes: int = 5
+var tiempo_nivel: float = 150.0
+var razas_nivel: Array[String] = []
+var clases_nivel: Array[String] = []
+
+
 var nombreNpcActual: String
 var esValido: bool
 var motivosPorMostrar: Array[String]
@@ -107,3 +113,6 @@ func _generar_falso_negativo(raza: String, clase: String) -> String:
         "¡No te la puedo creer! Te traje todo perfecto, ¿qué queres que te invente, flaco?"
 	]
 	return respuestas[randi() % respuestas.size()]
+
+func preparar_nivel(razas) -> void:
+	self.razas_nivel = razas

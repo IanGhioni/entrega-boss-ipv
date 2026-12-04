@@ -4,8 +4,9 @@ extends Control
 @onready var hover_sound: AudioStreamPlayer2D = $HoverSound
 
 func _on_play_pressed() -> void:
-	action_sound.play();
-	Transicion.cambiar_escena("res://scenes/Presentacion.tscn")
+	$LevelOptions.visible = true
+	# action_sound.play();
+	# Transicion.cambiar_escena("res://scenes/Presentacion.tscn")
 	
 func _on_how_to_play_pressed() -> void:
 	action_sound.play();
