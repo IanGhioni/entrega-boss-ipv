@@ -236,6 +236,7 @@ horizontal_alignment = 2
 vertical_alignment = 1
 
 [node name="LevelOptions" parent="." unique_id=1277329786 instance=ExtResource("15_7jp70")]
+visible = false
 layout_mode = 1
 
 [connection signal="mouse_entered" from="PanelContainer/ContainerButtons/Play" to="." method="_on_mouse_entered"]
