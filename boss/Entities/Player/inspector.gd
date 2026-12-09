@@ -171,6 +171,11 @@ func actualizar_multa(dejo_pasar: bool) -> void:
 	else:
 		multa_container.set_texto("Ciudadano con documentación valida")
 	animación_de_multa.play("mostar_multa")
+	multa_container.get_children()[0].play();
+	GameManager.actualizarMulta();
+	if GameManager.getCantidadMultas() == 3:
+		
+		Transicion.cambiar_escena("res://scenes/FinalizarJuego.tscn")
 
 func setNPCActual(npc: NPCData) -> void:
 	self.npcActual = npc;
