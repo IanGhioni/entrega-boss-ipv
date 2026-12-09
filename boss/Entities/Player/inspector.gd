@@ -22,6 +22,9 @@ var partida_arrancando = true
 # Container Multa
 @onready var multa_container: Control = $"../../Multa"
 
+#Container Game Over
+@onready var game_over_container = $"../../GameOver"
+
 # Animaciones
 @onready var bell_animation: AnimationPlayer = $"../../BellAnimation"
 @onready var fila_animation: Node2D = $"../../FilaAnimationController"
@@ -171,10 +174,11 @@ func actualizar_multa(dejo_pasar: bool) -> void:
 	else:
 		multa_container.set_texto("Ciudadano con documentación valida")
 	animación_de_multa.play("mostar_multa")
-	multa_container.get_children()[0].play();
-	GameManager.actualizarMulta();
-	if GameManager.getCantidadMultas() == 3:
-		
+	multa_container.activarSonido();
+	VariablesGlobales.sumarMulta();
+	if VariablesGlobales.getCantidadMultas() == 3:
+		game_over_container.visible = true;
+		await get_tree().create_timer(7.0).timeout
 		Transicion.cambiar_escena("res://scenes/FinalizarJuego.tscn")
 
 func setNPCActual(npc: NPCData) -> void:

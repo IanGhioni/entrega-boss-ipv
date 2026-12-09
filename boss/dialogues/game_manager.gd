@@ -48,9 +48,6 @@ func getNombreNpcActual() -> String:
 	
 func getMotivos() -> Array[String]:
 	return motivosPorMostrar
-
-func getCantidadMultas() -> int:
-	return self.cant_multas;
 	
 func getSaludoInicial() -> String:
 	var saludosIniciales = [
