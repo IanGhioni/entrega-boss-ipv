@@ -211,6 +211,6 @@ func dialogo_de_documentacion_quemada() -> void:
 
 	bell_animation.play("bell-idle-alternate")
 	fila_animation.dejar_pasar()
-
-	campanaContainer.activarDeteccionMouse()
-	campanaContainer.habilitarBoton()
+	if (cant_rondas != max_rondas):
+		campanaContainer.activarDeteccionMouse()
+		campanaContainer.habilitarBoton()

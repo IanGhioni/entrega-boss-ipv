@@ -9,6 +9,7 @@ extends DocumentoBase
 @onready var icon_pase_vacaciones: Sprite2D = $PaseDeVacaciones/Icon
 @onready var runas_magicas: Control = $RunasMagicas
 @onready var fuego: AnimatedSprite2D = $AnimationPlayer/Fuego
+@onready var sonido_de_fuego: AudioStreamPlayer2D = $AnimationPlayer/SonidoDeFuego
 
 @onready var campo_vencimiento: Label = %CampoVencimiento
 @onready var icono_vencimiento: Sprite2D = $InfoPila/Campo4/IconoCalendario
@@ -106,6 +107,7 @@ func _notification(what: int) -> void:  # Si el mouse sale fuera de la ventana, 
 
 
 func _on_runas_magicas_documentacion_quemada() -> void:
+	sonido_de_fuego.play()
 	fuego.global_position = self.global_position
 	fuego.visible = true
 	fuego.play("iniciarFuego")

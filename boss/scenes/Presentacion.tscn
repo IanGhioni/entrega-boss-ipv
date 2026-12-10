@@ -485,7 +485,6 @@ libraries/ = SubResource("AnimationLibrary_6n11o")
 
 [node name="Multa" parent="." unique_id=47265771 instance=ExtResource("22_ax2d3")]
 layout_mode = 0
-anchors_preset = 0
 offset_left = -280.0
 offset_top = 550.0
 offset_right = -280.0
