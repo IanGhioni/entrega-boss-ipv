@@ -12,7 +12,7 @@ var motivosPorMostrar: Array[String]
 var dataNpcActual: DocData
 var nroRespuestaInicial:int;
 var nroVerdaderoNegativo:int;
-const RETRATOS_SHEET: Texture2D = preload("res://assets/personajes_imagen.jpeg")
+const RETRATOS_SHEET: Texture2D = preload("res://assets/Personajes/personajes_imagen.jpeg")
 const COLUMNAS := 8
 const FILAS := 6
 

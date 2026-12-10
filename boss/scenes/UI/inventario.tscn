@@ -1,0 +1,88 @@
+[gd_scene format=3 uid="uid://c5mlyxy441kvs"]
+
+[ext_resource type="Texture2D" uid="uid://6m571djpmcyt" path="res://assets/Bordes/PNG/Default/Transparent center/panel-transparent-center-011.png" id="1_21332"]
+[ext_resource type="Script" uid="uid://dlc2ldwqgar8s" path="res://scenes/UI/inventario.gd" id="1_np3j5"]
+[ext_resource type="FontFile" uid="uid://dadn7fhrdg35x" path="res://assets/fonts/Fabled-Font-All/Fabled_Font.ttf" id="2_np3j5"]
+[ext_resource type="Texture2D" uid="uid://bx16k7isln5kj" path="res://assets/Inventario/mapa.png" id="3_m7smg"]
+[ext_resource type="Texture2D" uid="uid://dv8f4il7666lc" path="res://assets/Inventario/mapa-naciones.png" id="5_enh3l"]
+[ext_resource type="FontFile" uid="uid://b70jfeeqahqoe" path="res://assets/fonts/Anaktoria.ttf" id="5_m7smg"]
+[ext_resource type="Texture2D" uid="uid://d1kus4q5f8ydg" path="res://assets/Ribbons/01.png" id="6_nhtnw"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_27kq1"]
+texture = ExtResource("1_21332")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
+modulate_color = Color(0.8901961, 0.7254902, 0.4, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xr6a6"]
+texture = ExtResource("6_nhtnw")
+region_rect = Rect2(176, 80, 41, 12)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_sfmuy"]
+texture = ExtResource("6_nhtnw")
+region_rect = Rect2(176, 80, 41, 12)
+modulate_color = Color(0.6745098, 0.6745098, 0.6745098, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jimem"]
+texture = ExtResource("6_nhtnw")
+region_rect = Rect2(176, 80, 41, 12)
+modulate_color = Color(0.6745098, 0.6745098, 0.6745098, 1)
+
+[node name="Inventario" type="Control" unique_id=7634312]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 471.0
+offset_top = 515.0
+offset_right = 823.0
+offset_bottom = 658.0
+script = ExtResource("1_np3j5")
+
+[node name="InventarioContainer" type="PanelContainer" parent="." unique_id=145969334]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_27kq1")
+
+[node name="MarginContainer" type="MarginContainer" parent="InventarioContainer" unique_id=1039003406]
+layout_mode = 2
+
+[node name="InventarioTitulo" type="Label" parent="InventarioContainer/MarginContainer" unique_id=319289056]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_fonts/font = ExtResource("2_np3j5")
+text = "Inventario"
+horizontal_alignment = 1
+
+[node name="MapaChico" type="Sprite2D" parent="InventarioContainer/MarginContainer" unique_id=177872266]
+position = Vector2(44, 74)
+scale = Vector2(1.5285714, 1.5285715)
+texture = ExtResource("3_m7smg")
+region_enabled = true
+region_rect = Rect2(809, 344, 53, 35)
+
+[node name="MapaGrande" type="Sprite2D" parent="." unique_id=1544276933]
+position = Vector2(219.99997, -264.00003)
+scale = Vector2(0.375, 0.37500003)
+texture = ExtResource("5_enh3l")
+region_rect = Rect2(420, 344, 150, 118)
+
+[node name="PlegarMapa" type="Button" parent="MapaGrande" unique_id=1534180875]
+texture_filter = 1
+offset_left = 576.0
+offset_top = -303.99988
+offset_right = 754.1826
+offset_bottom = -232.26398
+rotation = 1.5707964
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("5_m7smg")
+theme_override_font_sizes/font_size = 36
+theme_override_styles/normal = SubResource("StyleBoxTexture_xr6a6")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_sfmuy")
+theme_override_styles/hover = SubResource("StyleBoxTexture_jimem")
+text = "Plegar"
