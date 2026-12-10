@@ -101,7 +101,11 @@ static func _doc_valido() -> DocData:
 	d.tipo = "comun"
 	d.nombre = NOMBRES.pick_random()
 	#d.raza = RAZAS.pick_random()
-	d.raza = GameManager.razas_nivel.pick_random()
+	if GameManager.razas_nivel != []:
+		d.raza = GameManager.razas_nivel.pick_random()
+	else:
+		d.raza = "Humano"
+		
 	d.clase = _clases_permitidas(d.raza).pick_random()
 	d.sello = SELLOS_POR_RAZA[d.raza].pick_random()
 	d.color_sello = Naciones.colores_aliados().pick_random()

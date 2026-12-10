@@ -1,24 +1,24 @@
 [gd_scene format=3 uid="uid://ietr1me2cqi2"]
 
-[ext_resource type="Script" uid="uid://dii3sflaukx8" path="res://scenes/instruccion.gd" id="1_r5fjl"]
-[ext_resource type="Texture2D" uid="uid://c2w41umwakb7j" path="res://assets/Texturas/descarga-removebg-preview.png" id="1_t1jr4"]
-[ext_resource type="FontFile" uid="uid://b70jfeeqahqoe" path="res://assets/fonts/Anaktoria.ttf" id="1_wbcg5"]
-[ext_resource type="Texture2D" uid="uid://b2ywbruyu26i6" path="res://assets/Texturas/luces-removebg-preview.png" id="2_4x8ga"]
+[ext_resource type="Script" uid="uid://dii3sflaukx8" path="res://scenes/tutorial/instruccion.gd" id="1_m77sb"]
+[ext_resource type="Texture2D" uid="uid://c2w41umwakb7j" path="res://assets/Texturas/descarga-removebg-preview.png" id="2_yykwg"]
+[ext_resource type="Texture2D" uid="uid://b2ywbruyu26i6" path="res://assets/Texturas/luces-removebg-preview.png" id="3_tyohb"]
+[ext_resource type="FontFile" uid="uid://b70jfeeqahqoe" path="res://assets/fonts/Anaktoria.ttf" id="4_5gaub"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wbcg5"]
-texture = ExtResource("1_t1jr4")
+texture = ExtResource("2_yykwg")
 expand_margin_top = 125.0
 expand_margin_bottom = 125.0
 axis_stretch_horizontal = 2
 axis_stretch_vertical = 2
 
 [sub_resource type="LabelSettings" id="LabelSettings_toa2b"]
-font = ExtResource("1_wbcg5")
+font = ExtResource("4_5gaub")
 font_size = 24
 font_color = Color(0.53577083, 0.12029453, 0.19194633, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_wbcg5"]
-font = ExtResource("1_wbcg5")
+font = ExtResource("4_5gaub")
 font_size = 20
 font_color = Color(0, 0, 0, 1)
 
@@ -27,7 +27,7 @@ layout_mode = 3
 anchors_preset = 0
 offset_right = 135.0
 offset_bottom = 80.0
-script = ExtResource("1_r5fjl")
+script = ExtResource("1_m77sb")
 
 [node name="Panel" type="Panel" parent="." unique_id=1981484382]
 layout_mode = 1
@@ -39,7 +39,7 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_wbcg5")
 y_sort_enabled = true
 position = Vector2(106.65625, 221.875)
 scale = Vector2(0.2066567, 0.18676813)
-texture = ExtResource("2_4x8ga")
+texture = ExtResource("3_tyohb")
 flip_h = true
 
 [node name="TextoContainer" type="MarginContainer" parent="Panel" unique_id=394973443]

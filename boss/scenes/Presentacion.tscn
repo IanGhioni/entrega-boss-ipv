@@ -18,11 +18,11 @@
 [ext_resource type="Texture2D" uid="uid://b5jetdfe8gxpl" path="res://assets/Personajes/GandalfHardcore FREE Platformer Assets/Torch.png" id="9_ywfac"]
 [ext_resource type="PackedScene" uid="uid://b60447dvmsxeh" path="res://Entities/NPCs/magoJoven.tscn" id="11_dkkva"]
 [ext_resource type="PackedScene" uid="uid://hnlsp22hx8yy" path="res://Entities/NPCs/nigromante.tscn" id="12_o1l7e"]
-[ext_resource type="PackedScene" uid="uid://co3antgkd766o" path="res://scenes/PasarSiguiente.tscn" id="19_6n11o"]
+[ext_resource type="PackedScene" uid="uid://co3antgkd766o" path="res://scenes/UI/PasarSiguiente.tscn" id="19_6n11o"]
 [ext_resource type="PackedScene" uid="uid://cnm4qd1h1172u" path="res://scenes/PauseMenu.tscn" id="20_2eiu6"]
-[ext_resource type="PackedScene" uid="uid://cpgh3soflr7i0" path="res://scenes/aceptar_denegar_contenedor.tscn" id="20_xpv45"]
-[ext_resource type="PackedScene" uid="uid://c5mlyxy441kvs" path="res://Entities/UI/inventario.tscn" id="21_xpv45"]
-[ext_resource type="PackedScene" uid="uid://eg585i6i77hs" path="res://scenes/Multa.tscn" id="22_ax2d3"]
+[ext_resource type="PackedScene" uid="uid://cpgh3soflr7i0" path="res://scenes/UI/aceptar_denegar_contenedor.tscn" id="20_xpv45"]
+[ext_resource type="PackedScene" uid="uid://c5mlyxy441kvs" path="res://scenes/UI/inventario.tscn" id="21_xpv45"]
+[ext_resource type="PackedScene" uid="uid://eg585i6i77hs" path="res://scenes/UI/Multa.tscn" id="22_ax2d3"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ax2d3"]
 atlas = ExtResource("2_olwyj")

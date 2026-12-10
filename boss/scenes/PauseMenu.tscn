@@ -8,7 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://c7no2ykwub7ct" path="res://assets/Bordes/PNG/Default/Panel/panel-014.png" id="4_5w6ei"]
 [ext_resource type="AudioStream" uid="uid://ung64ne1xlth" path="res://assets/sonidos/Retro RPG Menu SFX/Menu/Pause Game/RPGFX - Menu - Pause Game 4.wav" id="4_abn1t"]
 [ext_resource type="Texture2D" uid="uid://c1q31s8e436n1" path="res://assets/Bordes/PNG/Default/Panel/panel-011.png" id="5_jiu6o"]
-[ext_resource type="PackedScene" uid="uid://cgwrrcmpele7n" path="res://Entities/UI/titulo.tscn" id="6_40atx"]
+[ext_resource type="PackedScene" uid="uid://cgwrrcmpele7n" path="res://scenes/UI/titulo.tscn" id="6_40atx"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jvnd5"]
 texture = ExtResource("3_5w6ei")
