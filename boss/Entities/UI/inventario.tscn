@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://6m571djpmcyt" path="res://assets/Bordes/PNG/Default/Transparent center/panel-transparent-center-011.png" id="1_21332"]
 [ext_resource type="Script" uid="uid://dlc2ldwqgar8s" path="res://Entities/UI/inventario.gd" id="1_np3j5"]
 [ext_resource type="FontFile" uid="uid://dadn7fhrdg35x" path="res://assets/fonts/Fabled-Font-All/Fabled_Font.ttf" id="2_np3j5"]
-[ext_resource type="Texture2D" uid="uid://bx16k7isln5kj" path="res://assets/Pixel RPG UI Pack/Ui.png" id="3_m7smg"]
+[ext_resource type="Texture2D" uid="uid://bx16k7isln5kj" path="res://assets/Inventario/mapa.png" id="3_m7smg"]
 [ext_resource type="FontFile" uid="uid://b70jfeeqahqoe" path="res://assets/fonts/Anaktoria.ttf" id="5_m7smg"]
 [ext_resource type="Texture2D" uid="uid://d1kus4q5f8ydg" path="res://assets/Ribbons/01.png" id="6_nhtnw"]
 

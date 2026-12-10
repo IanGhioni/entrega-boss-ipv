@@ -5,9 +5,9 @@
 [ext_resource type="Texture2D" uid="uid://t5wiq6416kk4" path="res://assets/documentacion/bajitos/1.png" id="2_0gnjw"]
 [ext_resource type="Texture2D" uid="uid://cbv7rym33juuw" path="res://assets/Bordes/PNG/Default/Transparent center/panel-transparent-center-013.png" id="2_kbped"]
 [ext_resource type="Texture2D" uid="uid://dr6xuckcjtst0" path="res://assets/Bordes/PNG/Default/Transparent center/panel-transparent-center-014.png" id="3_fj5cn"]
-[ext_resource type="Texture2D" uid="uid://cwqg0m3nsv7rs" path="res://assets/documentacion/sellos/selloD.png" id="3_titmt"]
+[ext_resource type="Texture2D" uid="uid://e5putlt147ci" path="res://assets/documentacion/sellos/selloD.png" id="3_titmt"]
 [ext_resource type="Texture2D" uid="uid://c5luah2mlxulg" path="res://assets/Bordes/PNG/Default/Panel/panel-013.png" id="4_iy58a"]
-[ext_resource type="Texture2D" uid="uid://bvfyuhxwgbknd" path="res://assets/iconos-vencimiento/fuego-icon.png" id="4_rbqd4"]
+[ext_resource type="Texture2D" uid="uid://bvfyuhxwgbknd" path="res://assets/documentacion/iconos-vencimiento/fuego-icon.png" id="4_rbqd4"]
 [ext_resource type="Texture2D" uid="uid://b3kg0a6imd7fv" path="res://assets/documentacion/elfos/simbolos/14.png" id="5_n1fu1"]
 [ext_resource type="Texture2D" uid="uid://6m5a0rktyov2" path="res://assets/documentacion/elfos/simbolos/12.png" id="6_r3wae"]
 [ext_resource type="Texture2D" uid="uid://dv70vt2cbo6vq" path="res://assets/documentacion/elfos/simbolos/11.png" id="7_blgsp"]
@@ -79,6 +79,7 @@ grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_sdyw8")
 
 [node name="SelloD" type="Sprite2D" parent="PanelContainer" unique_id=545432822]
+modulate = Color(0.23529412, 0.5686275, 1, 1)
 position = Vector2(879, 153)
 rotation = -0.2606896
 scale = Vector2(0.10404722, 0.10404722)
