@@ -36,6 +36,7 @@ func entregar_documentos(npc: NPCData) -> void:
 	limpiar_mesa()
 	for i in npc.docs.size():
 		var doc: DocumentoBase = escenas_documentos[npc.docs[i].tipo].instantiate()
+		doc.documentacion_quemada.connect(self._al_quemarse_documentacion)
 		mesa_documentos.add_child(doc)
 		doc.setup(npc.docs[i])
 		doc.global_position = _posicion_libre(i)
@@ -58,3 +59,6 @@ func _on_timer_timeout() -> void:
 		inventario.ocultar()
 	await get_tree().create_timer(5.0).timeout
 	Transicion.cambiar_escena("res://scenes/FinalizarJuego.tscn")
+	
+func _al_quemarse_documentacion() -> void:
+	inspector.dialogo_de_documentacion_quemada()

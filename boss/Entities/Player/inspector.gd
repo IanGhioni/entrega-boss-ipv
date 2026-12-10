@@ -8,6 +8,7 @@ var cant_aciertos: int = 0;
 var cant_rondas: int = 0;
 var globo_actual: Node = null
 var partida_arrancando = true
+var documentacion_se_quemo = false
 
 @export var max_rondas: int;
 @export var preguntar_doc: DialogueResource
@@ -162,6 +163,13 @@ func crear_balloon() -> Node:
 
 func actualizar_multa(dejo_pasar: bool) -> void:
 	var valido: bool = npcActual.es_valido()
+	if (documentacion_se_quemo):
+		documentacion_se_quemo = false
+		multa_container.set_texto("¡Documentacion quemada!")
+		animación_de_multa.play("mostar_multa")
+		VariablesGlobales.sumarFallo()
+		return
+	
 	if (valido and dejo_pasar) or (!valido and !dejo_pasar):
 		multa_container.limpiar()
 		return
@@ -174,3 +182,35 @@ func actualizar_multa(dejo_pasar: bool) -> void:
 
 func setNPCActual(npc: NPCData) -> void:
 	self.npcActual = npc;
+
+
+func dialogo_de_documentacion_quemada() -> void:
+	documentacion_se_quemo = true
+	aceptar_denegar_container.desactivarBotones()
+
+	terminoInspeccion = true
+	cant_rondas += 1
+
+	if timer != null:
+		timer.set_paused(true)
+
+	var balloon = crear_balloon()
+	balloon.start(preguntar_doc, "documentacion_quemada")
+
+	await DialogueManager.dialogue_ended
+	actualizar_multa(true)
+
+	if timer != null:
+		timer.set_paused(false)
+
+	GameManager.actualizarMotivos([])
+	presentacion.limpiar_mesa()
+
+	fila_animation.dejar_de_hablar_inspector()
+	fila_animation.dejar_de_hablar_npc_actual()
+
+	bell_animation.play("bell-idle-alternate")
+	fila_animation.dejar_pasar()
+
+	campanaContainer.activarDeteccionMouse()
+	campanaContainer.habilitarBoton()

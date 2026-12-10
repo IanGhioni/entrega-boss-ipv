@@ -100,13 +100,12 @@ static func _doc_valido() -> DocData:
 	var d := DocData.new()
 	d.tipo = "comun"
 	d.nombre = NOMBRES.pick_random()
-	#d.raza = RAZAS.pick_random()
 	if GameManager.razas_nivel != []:
 		d.raza = GameManager.razas_nivel.pick_random()
+		d.clase = _clases_permitidas(d.raza, GameManager.clases_nivel).pick_random()
 	else:
 		d.raza = "Humano"
-		
-	d.clase = _clases_permitidas(d.raza).pick_random()
+		d.clase = "Guerrero"
 	d.sello = SELLOS_POR_RAZA[d.raza].pick_random()
 	d.color_sello = Naciones.colores_aliados().pick_random()
 
@@ -133,6 +132,8 @@ static func _defectos_aplicables(d: DocData) -> Array:
 	if d.raza in RAZAS_CON_PASE_VACACIONES:
 		defectos.append("pase_vacaciones_ausente")
 		defectos.append("pase_vacaciones_invalido")
+	if d.clase in ["Mago", "Nigromante", "Paladin", "Bardo"]:
+		defectos.append("runas_magicas_falsas")
 	return defectos
 
 static func _aplicar(d: DocData, defecto: String) -> void:
@@ -163,6 +164,8 @@ static func _aplicar(d: DocData, defecto: String) -> void:
 			var ilegales := range(ANIO_MIN, ANIO_MAX + 1).filter(
 					func(a): return a not in legales)
 			d.vencimiento_anio = ilegales.pick_random()
+		"runas_magicas_falsas":
+			d.runas_magicas_validas = false
 		"nacion_enemiga":
 			d.color_sello = Naciones.colores_enemigos().pick_random()
 		"nacion_no_conocida":
@@ -197,11 +200,17 @@ static func validar(npc: NPCData) -> Array[String]:
 		m.append("Elemento de vencimiento no corresponde a su raza")
 	elif d.vencimiento_anio not in ANIOS_POR_ELEMENTO[d.vencimiento_elemento]:
 		m.append("Año de vencimiento no permitido para su elemento")
-	
+	for docu in npc.docs:
+		if docu.clase in ["Mago", "Nigromante", "Paladin", "Bardo"]:
+			if not docu.runas_magicas_validas:
+				m.append("Las runas mágicas son falsas")
 	return m
 
-static func _clases_permitidas(raza: String) -> Array:
-	return RAZAS_POR_CLASE.keys().filter(func(c): return raza in RAZAS_POR_CLASE[c])
+static func _clases_permitidas(raza: String, clases_nivel: Array) -> Array:
+	return RAZAS_POR_CLASE.keys().filter(
+		func(c):
+			return raza in RAZAS_POR_CLASE[c] and c in clases_nivel
+	)
 
 # 5 números distintos entre 1 y 17, de menor a mayor.
 static func _cadena_valida() -> Array[int]:

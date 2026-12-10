@@ -151,5 +151,6 @@ func _generar_falso_negativo(raza: String, clase: String) -> String:
 	]
 	return respuestas[randi() % respuestas.size()]
 
-func preparar_nivel(razas) -> void:
+func preparar_nivel(razas, clases) -> void:
 	self.razas_nivel = razas
+	self.clases_nivel = clases

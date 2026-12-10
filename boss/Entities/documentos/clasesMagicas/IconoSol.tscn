@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://b4jvvwnc106us"]
+
+[ext_resource type="Texture2D" uid="uid://daeqa1eqkbhf2" path="res://assets/documentacion/runasMagicas/vecteezy_minimalist-geometric-icon-set-mystic-tribal-and-nature_82494849.jpg" id="1_dna1v"]
+[ext_resource type="Script" uid="uid://cerodwl6blhv" path="res://Entities/documentos/clasesMagicas/botonRunaSimbolo.gd" id="1_o1sb7"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_nw3v3"]
+blend_mode = 3
+
+[node name="IconoSol" type="TextureButton" unique_id=1742821356]
+custom_minimum_size = Vector2(50, 50)
+custom_maximum_size = Vector2(50, 50)
+mouse_default_cursor_shape = 2
+script = ExtResource("1_o1sb7")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=574003255]
+material = SubResource("CanvasItemMaterial_nw3v3")
+scale = Vector2(0.26724795, 0.26724795)
+texture = ExtResource("1_dna1v")
+centered = false
+region_enabled = true
+region_rect = Rect2(8.33255, -1.0820007, 191.15443, 188.02002)

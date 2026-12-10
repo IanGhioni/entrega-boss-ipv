@@ -7,6 +7,8 @@ extends DocumentoBase
 @onready var simbolos := [%Simbolo1, %Simbolo2, %Simbolo3, %Simbolo4, %Simbolo5]
 @onready var pase_de_vacaciones: Node2D = $PaseDeVacaciones
 @onready var icon_pase_vacaciones: Sprite2D = $PaseDeVacaciones/Icon
+@onready var runas_magicas: Control = $RunasMagicas
+@onready var fuego: AnimatedSprite2D = $AnimationPlayer/Fuego
 
 @onready var campo_vencimiento: Label = %CampoVencimiento
 @onready var icono_vencimiento: Sprite2D = $InfoPila/Campo4/IconoCalendario
@@ -21,6 +23,8 @@ var clickeado = false
 var posicionOriginal: Vector2;
 var is_active_expand:bool = false;
 var diferencia_relativa: Vector2 = Vector2.ZERO; 
+
+signal documentacion_quemada
 
 func _process(_delta: float) -> void:
 	if clickeado:
@@ -44,6 +48,12 @@ func setup(d: DocData) -> void:
 		d.raza in GeneradorNPC.RAZAS_CON_PASE_VACACIONES
 		and d.tiene_pase_vacaciones
 	)
+	
+	if d.clase in ["Mago", "Nigromante", "Paladin", "Bardo"]:
+		runas_magicas.visible = true
+		runas_magicas.configurar(d.clase, d.runas_magicas_validas)
+	else:
+		runas_magicas.visible = false
 
 	if d.pase_vacaciones_valido:
 		icon_pase_vacaciones.texture = obtener_icono_random(ICONOS_PASES_VALIDOS)
@@ -93,3 +103,17 @@ func _notification(what: int) -> void:  # Si el mouse sale fuera de la ventana, 
 	if what == NOTIFICATION_APPLICATION_FOCUS_OUT:
 		if what == NOTIFICATION_WM_MOUSE_EXIT:
 			clickeado = false
+
+
+func _on_runas_magicas_documentacion_quemada() -> void:
+	fuego.global_position = self.global_position
+	fuego.visible = true
+	fuego.play("iniciarFuego")
+	await fuego.animation_finished
+	fuego.play("waiting")
+	self.visible = false
+	fuego.play("terminarFuego")
+	await fuego.animation_finished
+	fuego.visible = false
+	
+	documentacion_quemada.emit()

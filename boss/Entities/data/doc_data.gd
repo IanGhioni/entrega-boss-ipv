@@ -11,4 +11,5 @@ extends Resource
 @export var pase_vacaciones_valido: bool = true
 @export var vencimiento_anio: int = 0
 @export var vencimiento_elemento: String = ""  # "aire", "fuego", "tierra" o "agua"
+@export var runas_magicas_validas: bool = true
 @export var color_sello: String = ""
