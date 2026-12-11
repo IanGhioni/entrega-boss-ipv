@@ -37,7 +37,7 @@ func _on_nivel_4_pressed() -> void:
 
 func _on_nivel_5_pressed() -> void:
 	setupLevelAndChange(["Humano", "Elfo", "Enano", "Mediano", "Orco", "Tiefling", "Dracónido",
-		"Goblin", "Goliat", "Drow", "Sátiro", "Semi bestia", "Gnomo", "Tritón"] , allClasses)
+		"Goblin", "Goliat", "Drow", "Sátiro", "Semi bestia", "Gnomo", "Tritón"] , allClassesMenosMagicas)
 
 func _on_mouse_entered() -> void:
 	hover_sound.play();
