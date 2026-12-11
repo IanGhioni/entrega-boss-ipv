@@ -116,7 +116,7 @@ func _on_aceptar_button_pressed() -> void:
 	actualizarContador(true)
 	bell_animation.play("bell-idle-alternate")
 	fila_animation.dejar_pasar()
-	campanaContainer.desactivarDeteccionMouse();
+	campanaContainer.activarDeteccionMouse();
 
 func _on_rechazar_button_pressed() -> void:
 	_accion_de_fila()

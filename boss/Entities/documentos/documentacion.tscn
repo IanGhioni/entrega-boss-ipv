@@ -205,9 +205,11 @@ offset_left = -132.0
 offset_top = -87.0
 offset_right = 137.0
 offset_bottom = 37.0
+mouse_filter = 2
 
 [node name="Campo1" type="HBoxContainer" parent="InfoPila" unique_id=1424807320]
 layout_mode = 2
+mouse_filter = 2
 
 [node name="Nombre" type="Label" parent="InfoPila/Campo1" unique_id=2109976756]
 layout_mode = 2
@@ -223,6 +225,7 @@ metadata/_edit_use_anchors_ = true
 
 [node name="Campo2" type="HBoxContainer" parent="InfoPila" unique_id=1882692218]
 layout_mode = 2
+mouse_filter = 2
 
 [node name="Clase" type="Label" parent="InfoPila/Campo2" unique_id=1101741819]
 layout_mode = 2
@@ -238,6 +241,7 @@ metadata/_edit_use_anchors_ = true
 
 [node name="Campo3" type="HBoxContainer" parent="InfoPila" unique_id=1524962809]
 layout_mode = 2
+mouse_filter = 2
 
 [node name="Raza" type="Label" parent="InfoPila/Campo3" unique_id=595085622]
 layout_mode = 2
@@ -253,6 +257,7 @@ metadata/_edit_use_anchors_ = true
 
 [node name="Campo4" type="HBoxContainer" parent="InfoPila" unique_id=642132357]
 layout_mode = 2
+mouse_filter = 2
 
 [node name="Vencimiento" type="Label" parent="InfoPila/Campo4" unique_id=267493752]
 layout_mode = 2

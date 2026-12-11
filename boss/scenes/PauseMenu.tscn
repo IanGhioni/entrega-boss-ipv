@@ -67,6 +67,7 @@ thickness = 8
 
 [node name="PauseMenu" type="CanvasLayer" unique_id=1909579655]
 process_mode = 3
+layer = 128
 script = ExtResource("1_jvnd5")
 
 [node name="HoverSound" type="AudioStreamPlayer2D" parent="." unique_id=1644922850]

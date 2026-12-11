@@ -10,7 +10,7 @@ func _ready() -> void:
 	$CenterContainer/VBoxContainer/Reanudar.pressed.connect(reanudar)
 	$CenterContainer/VBoxContainer/Salir.pressed.connect(salir_al_menu)
 
-func _unhandled_input(event: InputEvent) -> void:
+func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("pausa"):
 		alternar_pausa()
 		get_viewport().set_input_as_handled()
@@ -20,11 +20,13 @@ func alternar_pausa() -> void:
 	var pausar := not get_tree().paused
 	get_tree().paused = pausar
 	visible = pausar
+	opciones_container.visible = false
 
 func reanudar() -> void:
 	action_sound.play();
 	get_tree().paused = false
 	visible = false
+	opciones_container.visible = false
 
 func _on_opciones_pressed() -> void:
 	action_sound.play();

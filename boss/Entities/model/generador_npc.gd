@@ -73,6 +73,15 @@ const ANIOS_POR_ELEMENTO := {
 const ANIO_MIN := 1361
 const ANIO_MAX := 1369
 
+# Seguridad para la generación por el espacio del doc
+const RAZAS_ESPACIO_INFERIOR: Array[String] = [
+	"Elfo", "Drow", "Enano", "Mediano", "Goblin", "Gnomo"
+]
+const CLASES_ESPACIO_INFERIOR: Array[String] = [
+	"Mago", "Paladín", "Bardo", "Nigromante"
+]
+const CLASE_FALLBACK := "Guerrero"
+
 static func generar() -> NPCData:
 	var npc := NPCData.new()
 	var d := _doc_valido()
@@ -132,7 +141,7 @@ static func _defectos_aplicables(d: DocData) -> Array:
 	if d.raza in RAZAS_CON_PASE_VACACIONES:
 		defectos.append("pase_vacaciones_ausente")
 		defectos.append("pase_vacaciones_invalido")
-	if d.clase in ["Mago", "Nigromante", "Paladin", "Bardo"]:
+	if d.clase in ["Mago", "Nigromante", "Paladín", "Bardo"]:
 		defectos.append("runas_magicas_falsas")
 	return defectos
 
@@ -201,16 +210,27 @@ static func validar(npc: NPCData) -> Array[String]:
 	elif d.vencimiento_anio not in ANIOS_POR_ELEMENTO[d.vencimiento_elemento]:
 		m.append("Año de vencimiento no permitido para su elemento")
 	for docu in npc.docs:
-		if docu.clase in ["Mago", "Nigromante", "Paladin", "Bardo"]:
+		if docu.clase in ["Mago", "Nigromante", "Paladín", "Bardo"]:
 			if not docu.runas_magicas_validas:
 				m.append("Las runas mágicas son falsas")
 	return m
 
-static func _clases_permitidas(raza: String, clases_nivel: Array) -> Array:
-	return RAZAS_POR_CLASE.keys().filter(
-		func(c):
-			return raza in RAZAS_POR_CLASE[c] and c in clases_nivel
-	)
+
+static func _clases_permitidas(raza: String, clases: Array[String]) -> Array[String]:
+	var resultado: Array[String] = []
+	var raza_ocupa_espacio := raza in RAZAS_ESPACIO_INFERIOR
+
+	for c in clases:
+		# La raza tiene precedencia: si ambos usan el espacio, la clase se descarta
+		if raza_ocupa_espacio and c in CLASES_ESPACIO_INFERIOR:
+			continue
+		resultado.append(c)
+
+	# Si el nivel solo tenía clases en conflicto, evitamos pick_random() sobre un array vacío
+	if resultado.is_empty():
+		resultado.append(CLASE_FALLBACK)
+
+	return resultado
 
 # 5 números distintos entre 1 y 17, de menor a mayor.
 static func _cadena_valida() -> Array[int]:

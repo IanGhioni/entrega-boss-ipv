@@ -34,8 +34,11 @@ func _process(_delta: float) -> void:
 		if not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT): 
 			clickeado = false
 			return
-		global_position = get_global_mouse_position() + diferencia_relativa
-		
+		global_position = LimiteArrastre.limitar(
+			get_global_mouse_position() + diferencia_relativa,
+			get_viewport_rect()
+		)
+
 func setup(d: DocData) -> void:
 	campo_nombre.text = d.nombre
 	campo_clase.text = d.clase
@@ -50,7 +53,7 @@ func setup(d: DocData) -> void:
 		and d.tiene_pase_vacaciones
 	)
 	
-	if d.clase in ["Mago", "Nigromante", "Paladin", "Bardo"]:
+	if d.clase in ["Mago", "Nigromante", "Paladín", "Bardo"]:
 		runas_magicas.visible = true
 		runas_magicas.configurar(d.clase, d.runas_magicas_validas)
 	else:
