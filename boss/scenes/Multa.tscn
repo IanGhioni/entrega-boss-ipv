@@ -83,6 +83,7 @@ script = ExtResource("1_i22fy")
 
 [node name="SonidoMulta" type="AudioStreamPlayer" parent="." unique_id=622819326]
 stream = ExtResource("2_vcyoy")
+volume_db = -7.0
 
 [node name="Panel" type="Panel" parent="." unique_id=269267109]
 custom_minimum_size = Vector2(400, 200)
