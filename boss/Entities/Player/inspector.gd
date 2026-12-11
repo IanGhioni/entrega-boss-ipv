@@ -23,6 +23,9 @@ var documentacion_se_quemo = false
 # Container Multa
 @onready var multa_container: Control = $"../../Multa"
 
+#Container Game Over
+@onready var game_over_container = $"../../GameOver"
+
 # Animaciones
 @onready var bell_animation: AnimationPlayer = $"../../BellAnimation"
 @onready var fila_animation: Node2D = $"../../FilaAnimationController"
@@ -51,7 +54,7 @@ func _on_pressed_decline(_x) -> void:
 		#Boton aceptar
 		aceptar_denegar_container.activarBotones();
 	
-	if cant_rondas == max_rondas:
+	if self.esUltimaRonda():
 		campanaContainer.desabilitarBoton();
 		await get_tree().create_timer(5.0).timeout
 		if !VariablesGlobales.estaEnTutorial :
@@ -59,6 +62,9 @@ func _on_pressed_decline(_x) -> void:
 		else:
 			Transicion.cambiar_escena("res://scenes/tutorial/FinalizarTutorial.tscn")
 
+func esUltimaRonda() -> bool:
+	return cant_rondas == max_rondas;
+	
 func _on_ask_doc_button_pressed() -> void:
 	bell_animation.play("bell-pressed")
 	campanaContainer.desabilitarBoton();
@@ -173,12 +179,19 @@ func actualizar_multa(dejo_pasar: bool) -> void:
 	if (valido and dejo_pasar) or (!valido and !dejo_pasar):
 		multa_container.limpiar()
 		return
-
+	var motivos:String = npcActual.obtener_motivos_string();
 	if dejo_pasar:
-		multa_container.set_texto(npcActual.obtener_motivos_string())
+		multa_container.set_texto(motivos);
 	else:
 		multa_container.set_texto("Ciudadano con documentación valida")
 	animación_de_multa.play("mostar_multa")
+	multa_container.activarSonido();
+	VariablesGlobales.registrarMulta(motivos);
+	if VariablesGlobales.getCantidadMultas() == 3 && !self.esUltimaRonda():
+		game_over_container.visible = true;
+		game_over_container.activarAnimacion("aparicion");
+		await get_tree().create_timer(7.0).timeout
+		Transicion.cambiar_escena("res://scenes/FinalizarJuegoMultas.tscn")
 
 func setNPCActual(npc: NPCData) -> void:
 	self.npcActual = npc;

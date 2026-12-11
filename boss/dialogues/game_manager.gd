@@ -4,7 +4,7 @@ var cantidad_inmigrantes: int = 5
 var tiempo_nivel: float = 150.0
 var razas_nivel: Array[String] = []
 var clases_nivel: Array[String] = []
-
+var cant_multas: int = 0;
 
 var nombreNpcActual: String
 var esValido: bool
@@ -48,7 +48,7 @@ func getNombreNpcActual() -> String:
 	
 func getMotivos() -> Array[String]:
 	return motivosPorMostrar
-
+	
 func getSaludoInicial() -> String:
 	var saludosIniciales = [
 		"Hola buen dia, todo bien?",
@@ -93,6 +93,9 @@ func actualizarDataNpcActual(npcData: DocData) -> void:
 
 func actualizarRetratoNpc(indice: int) -> void:
 	retratoNpcActual = indice
+
+func actualizarMulta() -> void:
+	cant_multas = cant_multas + 1;
 
 #Respuestas NPCs validos e invalidos
 func respuestaDeTipo_(decisionTexto: String) -> String:
