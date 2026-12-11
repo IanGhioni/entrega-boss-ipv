@@ -53,7 +53,7 @@ func _on_pressed_decline(_x) -> void:
 		#Boton aceptar
 		aceptar_denegar_container.activarBotones();
 	
-	if cant_rondas == max_rondas:
+	if self.esUltimaRonda():
 		campanaContainer.desabilitarBoton();
 		await get_tree().create_timer(5.0).timeout
 		if !VariablesGlobales.estaEnTutorial :
@@ -61,6 +61,9 @@ func _on_pressed_decline(_x) -> void:
 		else:
 			Transicion.cambiar_escena("res://scenes/FinalizarTutorial.tscn")
 
+func esUltimaRonda() -> bool:
+	return cant_rondas == max_rondas;
+	
 func _on_ask_doc_button_pressed() -> void:
 	bell_animation.play("bell-pressed")
 	campanaContainer.desabilitarBoton();
@@ -176,7 +179,7 @@ func actualizar_multa(dejo_pasar: bool) -> void:
 	animación_de_multa.play("mostar_multa")
 	multa_container.activarSonido();
 	VariablesGlobales.sumarMulta();
-	if VariablesGlobales.getCantidadMultas() == 3:
+	if VariablesGlobales.getCantidadMultas() == 3 && !self.esUltimaRonda():
 		game_over_container.visible = true;
 		game_over_container.activarAnimacion("aparicion");
 		await get_tree().create_timer(7.0).timeout
