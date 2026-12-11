@@ -20,11 +20,13 @@ func alternar_pausa() -> void:
 	var pausar := not get_tree().paused
 	get_tree().paused = pausar
 	visible = pausar
+	opciones_container.visible = false
 
 func reanudar() -> void:
 	action_sound.play();
 	get_tree().paused = false
 	visible = false
+	opciones_container.visible = false
 
 func _on_opciones_pressed() -> void:
 	action_sound.play();
