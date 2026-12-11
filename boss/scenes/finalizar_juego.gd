@@ -4,10 +4,24 @@ var aciertos:int;
 
 @onready var action_sound: AudioStreamPlayer2D = $ActionSound
 @onready var hover_sound: AudioStreamPlayer2D = $HoverSound
-
+@onready var listado_multas_texto:Label = $StatsContainer/VBoxContainer2/VBoxContainer/Multas/Texto
 func _ready() -> void:
 	_calcular_puntaje();
+	_setear_multas(VariablesGlobales.getMultas());
 
+func _setear_multas(multasAMostrar: Array[String]) -> void:
+	if !multasAMostrar.is_empty():
+		var i = 0;
+		while i < multasAMostrar.size(): 
+			listado_multas_texto.text = listado_multas_texto.text + "** "+ textoVerificado(multasAMostrar[i]) + "\n"
+			i = i+1;
+			
+func textoVerificado(texto: String) -> String:
+	if texto.is_empty():
+		return "Ciudadano con documentacion Valida"
+	else:
+		return texto;
+		
 func setUp(cant_aciertos: int) -> void:
 	aciertos = cant_aciertos;
 
@@ -28,7 +42,7 @@ func _on_mouse_entered() -> void:
 
 @onready var tramitados: Label = $StatsContainer/VBoxContainer2/VBoxContainer/Tramitados
 @onready var multas: Label = $StatsContainer/VBoxContainer2/VBoxContainer/Multas
-@onready var ganancias: Label = $StatsContainer/VBoxContainer2/Ganancias
+@onready var ganancias: Label = $Ganancias
 
 
 func _calcular_puntaje() -> void:
