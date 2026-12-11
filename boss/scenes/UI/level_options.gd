@@ -9,9 +9,9 @@ var allClasses: Array[String] = [
 	"Brujo", "Arquero", "Espadachín", "Bardo"
 ]
 var allClassesMenosMagicas: Array[String] = [
-	"Guerrero", "Paladin", "Barbaro", "Santero", 
-	"Druida", "Clérigo", "Caballero", "Pícaro",
-	"Arquero", "Espadachín", "Bardo"
+	"Guerrero", "Barbaro", "Santero", "Druida",
+	"Clérigo", "Caballero", "Pícaro",
+	"Brujo", "Arquero", "Espadachín"
 ]
 
 func _on_cerrar_pressed() -> void:
@@ -33,7 +33,8 @@ func _on_nivel_3_pressed() -> void:
 	setupLevelAndChange(["Drow", "Elfo"] , allClassesMenosMagicas)
 
 func _on_nivel_4_pressed() -> void:
-	setupLevelAndChange(["Humano"], ["Mago", "Nigromante", "Paladin", "Bardo"])
+	setupLevelAndChange(["Humano", "Orco", "Tiefling", "Dracónido", "Goliat", "Sátiro", "Semi bestia", "Tritón"], 
+	["Mago", "Nigromante", "Paladin", "Bardo"])
 
 func _on_nivel_5_pressed() -> void:
 	setupLevelAndChange(["Humano", "Elfo", "Enano", "Mediano", "Orco", "Tiefling", "Dracónido",
