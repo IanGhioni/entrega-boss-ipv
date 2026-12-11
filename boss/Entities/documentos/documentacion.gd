@@ -53,7 +53,7 @@ func setup(d: DocData) -> void:
 		and d.tiene_pase_vacaciones
 	)
 	
-	if d.clase in ["Mago", "Nigromante", "Paladin", "Bardo"]:
+	if d.clase in ["Mago", "Nigromante", "Paladín", "Bardo"]:
 		runas_magicas.visible = true
 		runas_magicas.configurar(d.clase, d.runas_magicas_validas)
 	else:

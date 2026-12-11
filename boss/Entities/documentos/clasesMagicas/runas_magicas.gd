@@ -16,7 +16,7 @@ const ESCENAS_SIMBOLOS = {
 
 const SECUENCIAS = {
 	"Mago": ["Luna", "Sol", "Estrella", "Luna", "Estrella"],
-	"Paladin": ["Espiral", "Luna", "Luna", "Sol", "Luna"],
+	"Paladín": ["Espiral", "Luna", "Luna", "Sol", "Luna"],
 	"Nigromante": ["Sol", "Estrella", "Espiral", "Estrella", "Estrella"],
 	"Bardo": ["Sol", "Estrella", "Espiral", "Espiral", "Sol"],
 }

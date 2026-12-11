@@ -4,12 +4,12 @@ extends Control
 @onready var action_sound: AudioStreamPlayer2D = $ActionSound
 
 var allClasses: Array[String] = [
-	"Guerrero", "Mago", "Paladin", "Nigromante", "Barbaro",
+	"Guerrero", "Mago", "Paladín", "Nigromante", "Bárbaro",
 	"Santero", "Druida", "Clérigo", "Caballero", "Pícaro",
 	"Brujo", "Arquero", "Espadachín", "Bardo"
 ]
 var allClassesMenosMagicas: Array[String] = [
-	"Guerrero", "Barbaro", "Santero", "Druida",
+	"Guerrero", "Bárbaro", "Santero", "Druida",
 	"Clérigo", "Caballero", "Pícaro",
 	"Brujo", "Arquero", "Espadachín"
 ]
@@ -34,7 +34,7 @@ func _on_nivel_3_pressed() -> void:
 
 func _on_nivel_4_pressed() -> void:
 	setupLevelAndChange(["Humano", "Orco", "Tiefling", "Dracónido", "Goliat", "Sátiro", "Semi bestia", "Tritón"], 
-	["Mago", "Nigromante", "Paladin", "Bardo"])
+	["Mago", "Nigromante", "Paladín", "Bardo"])
 
 func _on_nivel_5_pressed() -> void:
 	setupLevelAndChange(["Humano", "Elfo", "Enano", "Mediano", "Orco", "Tiefling", "Dracónido",
