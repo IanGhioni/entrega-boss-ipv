@@ -178,6 +178,7 @@ func actualizar_multa(dejo_pasar: bool) -> void:
 	VariablesGlobales.sumarMulta();
 	if VariablesGlobales.getCantidadMultas() == 3:
 		game_over_container.visible = true;
+		game_over_container.activarAnimacion("aparicion");
 		await get_tree().create_timer(7.0).timeout
 		Transicion.cambiar_escena("res://scenes/FinalizarJuego.tscn")
 

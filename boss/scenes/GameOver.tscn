@@ -1,9 +1,203 @@
 [gd_scene format=3 uid="uid://b78eo1y5dmv3p"]
 
 [ext_resource type="Texture2D" uid="uid://t5wiq6416kk4" path="res://assets/documentacion/bajitos/1.png" id="1_6bcno"]
+[ext_resource type="Script" uid="uid://cc0ujd4u3ligo" path="res://scenes/game_over.gd" id="1_gijjb"]
 [ext_resource type="FontFile" uid="uid://dadn7fhrdg35x" path="res://assets/fonts/Fabled-Font-All/Fabled_Font.ttf" id="2_qae0b"]
 [ext_resource type="Texture2D" uid="uid://c2w41umwakb7j" path="res://assets/Texturas/descarga-removebg-preview.png" id="2_vuicl"]
 [ext_resource type="FontFile" uid="uid://cflgn7k6r72r" path="res://assets/fonts/Fabled-Font-All/Fabled_Font_Alt_Glyphs.ttf" id="3_4noiy"]
+
+[sub_resource type="Animation" id="Animation_gijjb"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TextureRect:size")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(416, 208)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Panel:size")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(337, 77)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Panel/Titulo:label_settings:font_size")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [10]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Panel:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(71, 101)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Panel/Descripcion:label_settings:font_size")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [8]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Panel/Descripcion:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(23, 51)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Panel/Descripcion:size")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(404, 56)]
+}
+
+[sub_resource type="Animation" id="Animation_4noiy"]
+resource_name = "aparicion"
+length = 1.5333333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TextureRect:size")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 1.1333333, 1.2666667, 1.4666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(416, 208), Vector2(461, 253), Vector2(566, 373), Vector2(581, 388), Vector2(581, 388)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Panel:size")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.68, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(337, 77), Vector2(382, 122), Vector2(398.66293, 122.8764), Vector2(452, 186)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Panel/Titulo:theme_override_font_sizes/font_size")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"update": 1,
+"values": []
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Panel/Titulo:label_settings:font_size")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.3, 0.5, 0.9, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [10, 11, 13, 16, 22, 22]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Panel:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.5, 0.59, 0.61, 0.66, 0.68, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(34, 68), Vector2(46, 68), Vector2(52.545452, 72.90909), Vector2(54, 74), Vector2(54.955055, 75.51685), Vector2(55.33708, 76.1236), Vector2(71, 101)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Panel/Descripcion:label_settings:font_size")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.3, 0.8, 0.9, 1, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [8, 11, 11, 13, 13, 15, 16]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Panel/Descripcion:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0.5, 0.56, 0.9, 1, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(23, 51), Vector2(23, 51), Vector2(24.460678, 62.999992), Vector2(7.75, 66.66666), Vector2(14.875, 71.33333)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Panel/Descripcion:size")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(1, 1.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(404, 56), Vector2(430.25, 89.33334)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_gijjb"]
+_data = {
+&"RESET": SubResource("Animation_gijjb"),
+&"aparicion": SubResource("Animation_4noiy")
+}
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qae0b"]
 texture = ExtResource("2_vuicl")
@@ -12,12 +206,13 @@ modulate_color = Color(0.7172856, 0, 0, 0.924)
 
 [sub_resource type="LabelSettings" id="LabelSettings_vuicl"]
 font = ExtResource("3_4noiy")
-font_size = 22
+font_size = 10
 font_color = Color(0.9254902, 0.8666667, 0.7529412, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_toa2b"]
 line_spacing = 10.0
 font = ExtResource("2_qae0b")
+font_size = 8
 font_color = Color(0.9254902, 0.8666667, 0.7529412, 1)
 shadow_size = 4
 shadow_color = Color(0.07683582, 0.07683582, 0.07683582, 0)
@@ -36,14 +231,18 @@ offset_right = -576.0
 offset_bottom = -324.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_gijjb")
+
+[node name="AnimacionCartel" type="AnimationPlayer" parent="." unique_id=4762958]
+libraries/ = SubResource("AnimationLibrary_gijjb")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1279577292]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_right = 639.0
-offset_bottom = 360.0
+offset_right = 416.0
+offset_bottom = 208.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("1_6bcno")
@@ -56,10 +255,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = 77.0
-offset_top = 103.0
-offset_right = 551.0
-offset_bottom = 270.0
+offset_left = 71.0
+offset_top = 101.0
+offset_right = 408.0
+offset_bottom = 178.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_qae0b")
@@ -86,10 +285,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -215.0
-offset_top = -16.0
-offset_right = 299.0
-offset_bottom = 48.0
+offset_left = -145.5
+offset_top = 12.5
+offset_right = 258.5
+offset_bottom = 70.5
 grow_horizontal = 2
 grow_vertical = 2
 text = "El reino de Berazachusetts los ha echado. 
