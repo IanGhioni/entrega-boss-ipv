@@ -109,14 +109,13 @@ func _notification(what: int) -> void:
 func _limitar_al_viewport(pos: Vector2) -> Vector2:
 	var rect := mapa_grande.get_rect()
 	var escala := mapa_grande.global_scale.abs()
-	var esquina_sup_izq := rect.position * escala # relativa al origen del nodo
-	var tamanio := rect.size * escala
-	var vp := get_viewport_rect()
-
-	var min_pos := vp.position - esquina_sup_izq
-	var max_pos := vp.end - tamanio - esquina_sup_izq - Vector2(margen_derecho, 0.0)
-	return pos.clamp(min_pos, max_pos.max(min_pos))
-
+	var mitad_ancho := rect.size.x * escala.x * 0.5
+	return LimiteArrastre.limitar(
+		pos,
+		get_viewport_rect(),
+		rect.get_center() * escala,
+		mitad_ancho + margen_derecho
+	)
 
 func _sprite_contiene(sprite: Sprite2D, punto_global: Vector2) -> bool:
 	return sprite.is_visible_in_tree() \
