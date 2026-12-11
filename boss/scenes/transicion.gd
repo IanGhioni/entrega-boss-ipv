@@ -7,7 +7,7 @@ var _activa := false
 @onready var rect: ColorRect = $ColorRect
 
 func _ready() -> void:
-	layer = 100
+	layer = 200
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	rect.material.set_shader_parameter("position", Vector2(0.5, 0.5))

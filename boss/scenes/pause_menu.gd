@@ -10,7 +10,7 @@ func _ready() -> void:
 	$CenterContainer/VBoxContainer/Reanudar.pressed.connect(reanudar)
 	$CenterContainer/VBoxContainer/Salir.pressed.connect(salir_al_menu)
 
-func _unhandled_input(event: InputEvent) -> void:
+func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("pausa"):
 		alternar_pausa()
 		get_viewport().set_input_as_handled()
