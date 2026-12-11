@@ -1,5 +1,8 @@
 class_name GeneradorNPC
 
+const DEFECTOS_MINIMOS = 2;
+const PROB_INVALIDO := 0.60
+
 const NOMBRES := ["Aelar", "Thalia", "Borin", "Mirela", "Kael", "Sorrel", "Dwenn", "Tarkus"]
 
 const RAZAS := ["Humano", "Elfo", "Enano", "Mediano", "Orco", "Tiefling", "Dracónido",
@@ -43,7 +46,6 @@ const SELLOS_POR_RAZA := {
 const LETRAS := "ABDEFGHMNQUWXZ"
 const SIMBOLOS_TOTAL := 17
 const SIMBOLOS_CANTIDAD := 5
-const PROB_INVALIDO := 0.55
 
 const RAZAS_CON_PASE_VACACIONES := [
 	"Enano",
@@ -79,11 +81,14 @@ static func generar() -> NPCData:
 	if randf() < PROB_INVALIDO:
 		var defectos := _defectos_aplicables(d)
 		defectos.shuffle()
-		var cantidad_defectos := randi_range(1, mini(2, defectos.size()))
+		var cantidad_defectos := randi_range(1, mini(DEFECTOS_MINIMOS, defectos.size()))
 		var elegidos := defectos.slice(0, cantidad_defectos)
 
 		if "elemento_incorrecto" in elegidos:
 			elegidos.erase("anio_ilegal")
+		
+		if "nacion_enemiga" in elegidos:
+			elegidos.erase("nacion_no_conocida")
 
 		for defecto in elegidos:
 			_aplicar(d, defecto)
@@ -95,10 +100,14 @@ static func _doc_valido() -> DocData:
 	var d := DocData.new()
 	d.tipo = "comun"
 	d.nombre = NOMBRES.pick_random()
-	#d.raza = RAZAS.pick_random()
-	d.raza = GameManager.razas_nivel.pick_random()
-	d.clase = _clases_permitidas(d.raza).pick_random()
+	if GameManager.razas_nivel != []:
+		d.raza = GameManager.razas_nivel.pick_random()
+		d.clase = _clases_permitidas(d.raza, GameManager.clases_nivel).pick_random()
+	else:
+		d.raza = "Humano"
+		d.clase = "Guerrero"
 	d.sello = SELLOS_POR_RAZA[d.raza].pick_random()
+	d.color_sello = Naciones.colores_aliados().pick_random()
 
 	if d.raza == "Elfo" || d.raza == "Drow":
 		d.simbolos = _cadena_valida()
@@ -114,7 +123,8 @@ static func _doc_valido() -> DocData:
 	return d
 
 static func _defectos_aplicables(d: DocData) -> Array:
-	var defectos: Array = ["combinacion_invalida", "elemento_incorrecto", "anio_ilegal"]
+	var defectos: Array = ["combinacion_invalida", "elemento_incorrecto", "anio_ilegal",
+		"nacion_enemiga", "nacion_no_conocida"]
 	if SELLOS_POR_RAZA.has(d.raza):
 		defectos.append("sello_falso")
 	if d.raza == "Elfo":
@@ -122,6 +132,8 @@ static func _defectos_aplicables(d: DocData) -> Array:
 	if d.raza in RAZAS_CON_PASE_VACACIONES:
 		defectos.append("pase_vacaciones_ausente")
 		defectos.append("pase_vacaciones_invalido")
+	if d.clase in ["Mago", "Nigromante", "Paladin", "Bardo"]:
+		defectos.append("runas_magicas_falsas")
 	return defectos
 
 static func _aplicar(d: DocData, defecto: String) -> void:
@@ -152,6 +164,12 @@ static func _aplicar(d: DocData, defecto: String) -> void:
 			var ilegales := range(ANIO_MIN, ANIO_MAX + 1).filter(
 					func(a): return a not in legales)
 			d.vencimiento_anio = ilegales.pick_random()
+		"runas_magicas_falsas":
+			d.runas_magicas_validas = false
+		"nacion_enemiga":
+			d.color_sello = Naciones.colores_enemigos().pick_random()
+		"nacion_no_conocida":
+			d.color_sello = Naciones.COLORES_DESPISTE.pick_random()
 
 static func validar(npc: NPCData) -> Array[String]:
 	var m: Array[String] = []
@@ -162,6 +180,12 @@ static func validar(npc: NPCData) -> Array[String]:
 
 	if SELLOS_POR_RAZA.has(d.raza) and d.sello not in SELLOS_POR_RAZA[d.raza]:
 		m.append("Sello familiar no admitido para su raza")
+
+	var nacion: String = Naciones.NACION_POR_COLOR.get(d.color_sello, "")
+	if nacion == "":
+		m.append("Nación no registrada")
+	elif nacion not in Naciones.NACIONES_ALIADAS:
+		m.append("Nación enemiga: %s" % nacion)
 
 	if d.raza == "Elfo" and not _es_cadena_valida(d.simbolos):
 		m.append("Símbolos élficos incorrectos")
@@ -176,11 +200,17 @@ static func validar(npc: NPCData) -> Array[String]:
 		m.append("Elemento de vencimiento no corresponde a su raza")
 	elif d.vencimiento_anio not in ANIOS_POR_ELEMENTO[d.vencimiento_elemento]:
 		m.append("Año de vencimiento no permitido para su elemento")
-	
+	for docu in npc.docs:
+		if docu.clase in ["Mago", "Nigromante", "Paladin", "Bardo"]:
+			if not docu.runas_magicas_validas:
+				m.append("Las runas mágicas son falsas")
 	return m
 
-static func _clases_permitidas(raza: String) -> Array:
-	return RAZAS_POR_CLASE.keys().filter(func(c): return raza in RAZAS_POR_CLASE[c])
+static func _clases_permitidas(raza: String, clases_nivel: Array) -> Array:
+	return RAZAS_POR_CLASE.keys().filter(
+		func(c):
+			return raza in RAZAS_POR_CLASE[c] and c in clases_nivel
+	)
 
 # 5 números distintos entre 1 y 17, de menor a mayor.
 static func _cadena_valida() -> Array[int]:

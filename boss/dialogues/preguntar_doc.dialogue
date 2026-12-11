@@ -31,3 +31,10 @@ if not GameManager.esNpcValido():
 else
 	{{GameManager.getNombreNpcActual()}}: {{GameManager.respuestaDeTipo_("Rechazar")}}
 => END
+
+~ documentacion_quemada
+{{GameManager.getNombreNpcActual()}}: ¡BOE, Me quemaste toda la documentacion flaco!
+Inspector: Uy...
+{{GameManager.getNombreNpcActual()}}: Minimo dejame pasar ahora ¿No te parece?
+Inspector: Si, obvio, disculpa maguito
+=> END

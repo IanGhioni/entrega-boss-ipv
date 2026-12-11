@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://doimdu836woef"]
+
+[ext_resource type="Script" uid="uid://c444lo3sdx4ou" path="res://Entities/documentos/clasesMagicas/runas_magicas.gd" id="1_o3pu3"]
+
+[node name="RunasMagicas" type="Control" unique_id=357670233]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_o3pu3")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=159589612]
+propagate_maximum_size = false
+layout_mode = 0
+offset_right = 250.0
+offset_bottom = 40.0
+theme_override_constants/separation = 15
+alignment = 1

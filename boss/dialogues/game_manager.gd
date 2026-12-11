@@ -12,7 +12,7 @@ var motivosPorMostrar: Array[String]
 var dataNpcActual: DocData
 var nroRespuestaInicial:int;
 var nroVerdaderoNegativo:int;
-const RETRATOS_SHEET: Texture2D = preload("res://assets/personajes_imagen.jpeg")
+const RETRATOS_SHEET: Texture2D = preload("res://assets/Personajes/personajes_imagen.jpeg")
 const COLUMNAS := 8
 const FILAS := 6
 
@@ -154,5 +154,6 @@ func _generar_falso_negativo(raza: String, clase: String) -> String:
 	]
 	return respuestas[randi() % respuestas.size()]
 
-func preparar_nivel(razas) -> void:
+func preparar_nivel(razas, clases) -> void:
 	self.razas_nivel = razas
+	self.clases_nivel = clases
