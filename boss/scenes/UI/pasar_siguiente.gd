@@ -16,7 +16,7 @@ func habilitarBoton() -> void:
 	activarDeteccionMouse();
 
 func desactivarDeteccionMouse() -> void:
-	boton_campana.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND;
+	boton_campana.mouse_default_cursor_shape = Control.CURSOR_ARROW;
 
 func activarDeteccionMouse() -> void:
 	boton_campana.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND;
