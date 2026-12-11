@@ -171,19 +171,19 @@ func actualizar_multa(dejo_pasar: bool) -> void:
 	if (valido and dejo_pasar) or (!valido and !dejo_pasar):
 		multa_container.limpiar()
 		return
-
+	var motivos:String = npcActual.obtener_motivos_string();
 	if dejo_pasar:
-		multa_container.set_texto(npcActual.obtener_motivos_string())
+		multa_container.set_texto(motivos);
 	else:
 		multa_container.set_texto("Ciudadano con documentación valida")
 	animación_de_multa.play("mostar_multa")
 	multa_container.activarSonido();
-	VariablesGlobales.sumarMulta();
+	VariablesGlobales.registrarMulta(motivos);
 	if VariablesGlobales.getCantidadMultas() == 3 && !self.esUltimaRonda():
 		game_over_container.visible = true;
 		game_over_container.activarAnimacion("aparicion");
 		await get_tree().create_timer(7.0).timeout
-		Transicion.cambiar_escena("res://scenes/FinalizarJuego.tscn")
+		Transicion.cambiar_escena("res://scenes/FinalizarJuegoMultas.tscn")
 
 func setNPCActual(npc: NPCData) -> void:
 	self.npcActual = npc;
