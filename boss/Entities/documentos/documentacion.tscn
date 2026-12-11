@@ -6,6 +6,9 @@
 [ext_resource type="FontFile" uid="uid://b70jfeeqahqoe" path="res://assets/fonts/Anaktoria.ttf" id="4_te1nm"]
 [ext_resource type="Texture2D" uid="uid://d1kus4q5f8ydg" path="res://assets/Ribbons/01.png" id="5_4cj47"]
 [ext_resource type="Texture2D" uid="uid://t5wiq6416kk4" path="res://assets/documentacion/bajitos/1.png" id="6_ydl0o"]
+[ext_resource type="PackedScene" uid="uid://doimdu836woef" path="res://Entities/documentos/clasesMagicas/runas_magicas.tscn" id="7_y5uf8"]
+[ext_resource type="Texture2D" uid="uid://bqov66nab1dwq" path="res://assets/effects/79.png" id="8_f0rgi"]
+[ext_resource type="AudioStream" uid="uid://bq4m3pg74umg1" path="res://assets/sonidos/sonido-fuego.wav" id="9_0few1"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ptwlb"]
 size = Vector2(321, 368)
@@ -38,6 +41,135 @@ modulate_color = Color(0.6745098, 0.6745098, 0.6745098, 1)
 font = ExtResource("3_e1ovm")
 font_size = 52
 font_color = Color(0.14, 0.14, 0.14, 1)
+
+[sub_resource type="Animation" id="Animation_0few1"]
+length = 2.0
+
+[sub_resource type="Animation" id="Animation_y5uf8"]
+resource_name = "quemar_doc"
+length = 2.0
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_f0rgi"]
+_data = {
+&"RESET": SubResource("Animation_0few1"),
+&"quemar_doc": SubResource("Animation_y5uf8")
+}
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1m2uk"]
+atlas = ExtResource("8_f0rgi")
+region = Rect2(0, 448, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b68md"]
+atlas = ExtResource("8_f0rgi")
+region = Rect2(64, 448, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t11ek"]
+atlas = ExtResource("8_f0rgi")
+region = Rect2(128, 448, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ehpwc"]
+atlas = ExtResource("8_f0rgi")
+region = Rect2(192, 448, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fufbt"]
+atlas = ExtResource("8_f0rgi")
+region = Rect2(256, 448, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hxerb"]
+atlas = ExtResource("8_f0rgi")
+region = Rect2(320, 448, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_chds1"]
+atlas = ExtResource("8_f0rgi")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gld6d"]
+atlas = ExtResource("8_f0rgi")
+region = Rect2(448, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oyfgy"]
+atlas = ExtResource("8_f0rgi")
+region = Rect2(512, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_soxar"]
+atlas = ExtResource("8_f0rgi")
+region = Rect2(576, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pfxoj"]
+atlas = ExtResource("8_f0rgi")
+region = Rect2(640, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p8hm8"]
+atlas = ExtResource("8_f0rgi")
+region = Rect2(704, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f0rgi"]
+atlas = ExtResource("8_f0rgi")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0few1"]
+atlas = ExtResource("8_f0rgi")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1vno4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1m2uk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b68md")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t11ek")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ehpwc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fufbt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hxerb")
+}],
+"loop": 0,
+"name": &"iniciarFuego",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_chds1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gld6d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oyfgy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_soxar")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pfxoj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p8hm8")
+}],
+"loop": 0,
+"name": &"terminarFuego",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f0rgi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0few1")
+}],
+"loop": 1,
+"name": &"waiting",
+"speed": 10.0
+}]
 
 [node name="Documentacion" type="Node2D" unique_id=2004003958]
 z_index = 1
@@ -73,9 +205,11 @@ offset_left = -132.0
 offset_top = -87.0
 offset_right = 137.0
 offset_bottom = 37.0
+mouse_filter = 2
 
 [node name="Campo1" type="HBoxContainer" parent="InfoPila" unique_id=1424807320]
 layout_mode = 2
+mouse_filter = 2
 
 [node name="Nombre" type="Label" parent="InfoPila/Campo1" unique_id=2109976756]
 layout_mode = 2
@@ -91,6 +225,7 @@ metadata/_edit_use_anchors_ = true
 
 [node name="Campo2" type="HBoxContainer" parent="InfoPila" unique_id=1882692218]
 layout_mode = 2
+mouse_filter = 2
 
 [node name="Clase" type="Label" parent="InfoPila/Campo2" unique_id=1101741819]
 layout_mode = 2
@@ -106,6 +241,7 @@ metadata/_edit_use_anchors_ = true
 
 [node name="Campo3" type="HBoxContainer" parent="InfoPila" unique_id=1524962809]
 layout_mode = 2
+mouse_filter = 2
 
 [node name="Raza" type="Label" parent="InfoPila/Campo3" unique_id=595085622]
 layout_mode = 2
@@ -121,6 +257,7 @@ metadata/_edit_use_anchors_ = true
 
 [node name="Campo4" type="HBoxContainer" parent="InfoPila" unique_id=642132357]
 layout_mode = 2
+mouse_filter = 2
 
 [node name="Vencimiento" type="Label" parent="InfoPila/Campo4" unique_id=267493752]
 layout_mode = 2
@@ -241,5 +378,28 @@ label_settings = SubResource("LabelSettings_y5uf8")
 position = Vector2(133.52797, 1.4055529)
 scale = Vector2(1.035, 1.035)
 
+[node name="RunasMagicas" parent="." unique_id=2138032544 instance=ExtResource("7_y5uf8")]
+offset_left = -131.0
+offset_top = 95.0
+offset_right = -131.0
+offset_bottom = 95.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1583780725]
+libraries/ = SubResource("AnimationLibrary_f0rgi")
+
+[node name="Fuego" type="AnimatedSprite2D" parent="AnimationPlayer" unique_id=1002857163]
+visible = false
+z_index = 3
+z_as_relative = false
+scale = Vector2(9.963124, 11.253586)
+sprite_frames = SubResource("SpriteFrames_1vno4")
+animation = &"terminarFuego"
+
+[node name="SonidoDeFuego" type="AudioStreamPlayer2D" parent="AnimationPlayer" unique_id=1808688507]
+position = Vector2(585, 351)
+stream = ExtResource("9_0few1")
+volume_db = 4.0
+
 [connection signal="input_event" from="Papiro/Area2D" to="." method="_on_area_2d_input_event"]
 [connection signal="pressed" from="ExpandirDoc" to="." method="_on_expandir_doc_pressed"]
+[connection signal="documentacion_quemada" from="RunasMagicas" to="." method="_on_runas_magicas_documentacion_quemada"]

@@ -2,10 +2,11 @@
 
 [ext_resource type="Script" uid="uid://f1try7jse8ky" path="res://scenes/finalizar_juego.gd" id="1_bsdhf"]
 [ext_resource type="PackedScene" uid="uid://br3syiwuo7nrp" path="res://scenes/FondoAnimado.tscn" id="2_3adj8"]
-[ext_resource type="PackedScene" uid="uid://cgwrrcmpele7n" path="res://Entities/UI/titulo.tscn" id="4_sp00f"]
+[ext_resource type="PackedScene" uid="uid://cgwrrcmpele7n" path="res://scenes/UI/titulo.tscn" id="4_sp00f"]
 [ext_resource type="FontFile" uid="uid://dadn7fhrdg35x" path="res://assets/fonts/Fabled-Font-All/Fabled_Font.ttf" id="6_xr1xt"]
 [ext_resource type="Texture2D" uid="uid://cbv7rym33juuw" path="res://assets/Bordes/PNG/Default/Transparent center/panel-transparent-center-013.png" id="7_85ak3"]
 [ext_resource type="Texture2D" uid="uid://dr6xuckcjtst0" path="res://assets/Bordes/PNG/Default/Transparent center/panel-transparent-center-014.png" id="8_ci7af"]
+[ext_resource type="FontFile" uid="uid://b70jfeeqahqoe" path="res://assets/fonts/Anaktoria.ttf" id="8_sp00f"]
 [ext_resource type="AudioStream" uid="uid://dstkfjugge13w" path="res://assets/music/game_over_song.mp3" id="9_12s3c"]
 [ext_resource type="Texture2D" uid="uid://c5luah2mlxulg" path="res://assets/Bordes/PNG/Default/Panel/panel-013.png" id="9_sadjd"]
 [ext_resource type="AudioStream" uid="uid://da8u3m3k3guk4" path="res://assets/sonidos/Retro RPG Menu SFX/Menu/Hover/RPGFX - Menu - Hover 5.wav" id="10_3adj8"]
@@ -50,6 +51,14 @@ texture_margin_bottom = 16.0
 modulate_color = Color(0.7607843, 0.25490198, 0.3647059, 1)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3adj8"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_xql2c"]
+font = ExtResource("8_sp00f")
+font_size = 20
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 2
+shadow_color = Color(1, 1, 1, 0)
 
 [node name="FinalizarJuego" type="Control" unique_id=71790519]
 layout_mode = 3
@@ -151,7 +160,7 @@ theme_override_styles/panel = SubResource("StyleBoxEmpty_3adj8")
 
 [node name="VBoxContainer2" type="VBoxContainer" parent="StatsContainer" unique_id=2058138022]
 layout_mode = 2
-theme_override_constants/separation = 70
+theme_override_constants/separation = 15
 
 [node name="JornadaDeHoy" type="Label" parent="StatsContainer/VBoxContainer2" unique_id=2044890485]
 layout_mode = 2
@@ -176,16 +185,39 @@ theme_override_fonts/font = ExtResource("6_xr1xt")
 theme_override_font_sizes/font_size = 20
 text = "Gente tramitada:"
 
-[node name="Multas" type="Label" parent="StatsContainer/VBoxContainer2/VBoxContainer" unique_id=1764818255]
+[node name="Multas" type="Label" parent="StatsContainer/VBoxContainer2/VBoxContainer" unique_id=874182253]
 layout_mode = 2
+size_flags_horizontal = 0
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_constants/shadow_offset_x = 3
 theme_override_fonts/font = ExtResource("6_xr1xt")
 theme_override_font_sizes/font_size = 20
-text = "Multas:"
+text = "Multas"
+horizontal_alignment = 1
 
-[node name="Ganancias" type="Label" parent="StatsContainer/VBoxContainer2" unique_id=1758663225]
-layout_mode = 2
+[node name="Texto" type="Label" parent="StatsContainer/VBoxContainer2/VBoxContainer/Multas" unique_id=2103901383]
+custom_maximum_size = Vector2(438, 400)
+layout_mode = 0
+offset_top = 27.0
+offset_right = 403.0
+offset_bottom = 311.0
+size_flags_vertical = 6
+label_settings = SubResource("LabelSettings_xql2c")
+autowrap_mode = 2
+
+[node name="Ganancias" type="Label" parent="." unique_id=1758663225]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 40.5
+offset_top = 225.0
+offset_right = 347.5
+offset_bottom = 261.0
+grow_horizontal = 2
+grow_vertical = 2
 size_flags_vertical = 8
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_constants/shadow_offset_x = 3

@@ -1,7 +1,13 @@
 ~ start
-{{GameManager.getNombreNpcActual()}}: Hola buen dia, soy {{GameManager.getNombreNpcActual()}}.
-Inspector: Hola, que tal? Documentación por favor...
-{{GameManager.getNombreNpcActual()}}: Si, como no...
+{{GameManager.getNombreNpcActual()}}: {{GameManager.getSaludoInicial()}}
+if GameManager.esRespuestaAmpliaInicial()
+	Inspector: Caballero, comportese. Que es eso de piolasa? La documentacion querido...
+	{{GameManager.getNombreNpcActual()}}: Bueno loco, no te enojes. Aca esta la doc papi 
+	Inspector: Sisi, dejame ver bien. QUEDATE AHI.
+	=> END
+else 
+	Inspector: {{GameManager.getRespuestaInicial()}}
+{{GameManager.getNombreNpcActual()}}: {{GameManager.getComentarioFinalInicial()}}
 => END
 
 ~ aceptar
@@ -11,7 +17,6 @@ if not GameManager.esNpcValido()
 	Inspector: Mhmhmh...
 else 
 	{{GameManager.getNombreNpcActual()}}: {{GameManager.respuestaDeTipo_("Aceptar")}}
-	{{GameManager.getNombreNpcActual()}}: Gracias loco, te deseo bondad y prosperidad.
 	Inspector: ...
 => END
 
@@ -19,7 +24,17 @@ else
 Inspector: No podes ingresar al Reino. Tu documentacion no cumple con las reglas.
 if not GameManager.esNpcValido():
 	{{GameManager.getNombreNpcActual()}}: {{GameManager.respuestaDeTipo_("Rechazar")}}
-	Inspector: Mhmhmh...
+	if GameManager.esRespuestaAmpliaVerdaderaNegativa()
+		Inspector: Tomatelas flaco... GUARDIAS!!!
+		{{GameManager.getNombreNpcActual()}}: Uh la con... *Respiracion agitada*
+		Inspector: Seguro era del reino de Bernalese...
 else
 	{{GameManager.getNombreNpcActual()}}: {{GameManager.respuestaDeTipo_("Rechazar")}}
+=> END
+
+~ documentacion_quemada
+{{GameManager.getNombreNpcActual()}}: ¡BOE, Me quemaste toda la documentacion flaco!
+Inspector: Uy...
+{{GameManager.getNombreNpcActual()}}: Minimo dejame pasar ahora ¿No te parece?
+Inspector: Si, obvio, disculpa maguito
 => END

@@ -1,22 +1,23 @@
 extends Node
 
+var cantidad_inmigrantes: int = 5
+var tiempo_nivel: float = 150.0
+var razas_nivel: Array[String] = []
+var clases_nivel: Array[String] = []
+var cant_multas: int = 0;
+
 var nombreNpcActual: String
 var esValido: bool
 var motivosPorMostrar: Array[String]
 var dataNpcActual: DocData
-
-const RETRATOS_SHEET: Texture2D = preload("res://assets/personajes_imagen.jpeg")
+var nroRespuestaInicial:int;
+var nroVerdaderoNegativo:int;
+const RETRATOS_SHEET: Texture2D = preload("res://assets/Personajes/personajes_imagen.jpeg")
 const COLUMNAS := 8
 const FILAS := 6
 
 var voz_npc_actual: AudioStream = null
 var retratoNpcActual: int = 0
-
-func retratoAleatorio() -> int:
-	return randi() % (COLUMNAS * FILAS)
-
-func actualizarRetratoNpc(indice: int) -> void:
-	retratoNpcActual = indice
 
 @warning_ignore("integer_division")
 func getRetrato(indice: int) -> AtlasTexture:
@@ -35,24 +36,68 @@ func getRetrato(indice: int) -> AtlasTexture:
 	#atlas.region = Rect2(Vector2(col, fila) * celda, celda)
 	return atlas
 
+func retratoAleatorio() -> int:
+	return randi() % (COLUMNAS * FILAS)
+
+#GETTERS Y SETTERS
+func esNpcValido() -> bool:
+	return motivosPorMostrar.is_empty()
+	
+func getNombreNpcActual() -> String:
+	return nombreNpcActual
+	
+func getMotivos() -> Array[String]:
+	return motivosPorMostrar
+	
+func getSaludoInicial() -> String:
+	var saludosIniciales = [
+		"Hola buen dia, todo bien?",
+		"Holaaaa, como anda la caballeria Berazachusetts?",
+		"Que onda papa, todo groso? todo piolasa man??",
+		"Buenas tardes caballeros, hermoso dia para una estadia en este hermoso reino..."
+	]
+	self.nroRespuestaInicial = randi() % saludosIniciales.size();
+	return saludosIniciales[nroRespuestaInicial];
+
+func getRespuestaInicial() -> String:
+	var respuestasIniciales = [
+		"Hola que tal, Documentacion por favor...",
+		"Señor. Necesito que presente su documentacion...",
+		"...",
+		"Buenas tardes señor, estadia que requiere documentacion... si me permite...",
+	]
+	return respuestasIniciales[nroRespuestaInicial];
+
+func esRespuestaAmpliaInicial() -> bool:
+	return nroRespuestaInicial == 2;
+
+func esRespuestaAmpliaVerdaderaNegativa() -> bool:
+	return nroVerdaderoNegativo == 1;
+	
+func getComentarioFinalInicial() -> String:
+	var comentariosFinales = [
+		"Si como no...",
+		"Por supuesto soldado, vamos con esa",
+		"...",
+		"Como no, aqui tiene toda la documentacion...",
+	]
+	return comentariosFinales[nroRespuestaInicial];
+func actualizarNombreNpcDialogo(nombreNpc: String) -> void:
+	nombreNpcActual = nombreNpc
+	
+func actualizarMotivos(motivos: Array[String]) -> void:
+	motivosPorMostrar = motivos
+	
 func actualizarDataNpcActual(npcData: DocData) -> void:
 	dataNpcActual = npcData
 
-func esNpcValido() -> bool:
-	return motivosPorMostrar.is_empty()
+func actualizarRetratoNpc(indice: int) -> void:
+	retratoNpcActual = indice
 
-func actualizarNombreNpcDialogo(nombreNpc: String) -> void:
-	nombreNpcActual = nombreNpc
+func actualizarMulta() -> void:
+	cant_multas = cant_multas + 1;
 
-func getNombreNpcActual() -> String:
-	return nombreNpcActual
-
-func actualizarMotivos(motivos: Array[String]) -> void:
-	motivosPorMostrar = motivos
-
-func getMotivos() -> Array[String]:
-	return motivosPorMostrar
-
+#Respuestas NPCs validos e invalidos
 func respuestaDeTipo_(decisionTexto: String) -> String:
 	var raza = dataNpcActual.raza
 	var clase = dataNpcActual.clase
@@ -97,7 +142,8 @@ func _generar_verdadero_negativo(raza: String, clase: String) -> String:
 		"Ya fue, me las tomo. Encima que soy " + raza + " me hacés esta secuencia. Qué ortiva loco.",
         "Uh, me descubriste. Bueno me tomo el palo nomas. Adios."
 	]
-	return respuestas[randi() % respuestas.size()]
+	self.nroVerdaderoNegativo = randi() % respuestas.size();
+	return respuestas[nroVerdaderoNegativo]
 
 func _generar_falso_negativo(raza: String, clase: String) -> String:
 	var respuestas = [
@@ -107,3 +153,7 @@ func _generar_falso_negativo(raza: String, clase: String) -> String:
         "¡No te la puedo creer! Te traje todo perfecto, ¿qué queres que te invente, flaco?"
 	]
 	return respuestas[randi() % respuestas.size()]
+
+func preparar_nivel(razas, clases) -> void:
+	self.razas_nivel = razas
+	self.clases_nivel = clases

@@ -5,7 +5,7 @@ extends Control
 
 func _on_play_pressed() -> void:
 	action_sound.play();
-	Transicion.cambiar_escena("res://scenes/Presentacion.tscn")
+	$LevelOptions.visible = true
 	
 func _on_how_to_play_pressed() -> void:
 	action_sound.play();
@@ -20,4 +20,4 @@ func _on_mouse_entered() -> void:
 
 func _on_tutorial_pressed() -> void:
 	action_sound.play();
-	Transicion.cambiar_escena("res://scenes/Tutorial.tscn")
+	Transicion.cambiar_escena("res://scenes/tutorial/Tutorial.tscn")
